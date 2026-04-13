@@ -1,0 +1,17 @@
+<div>
+  <h2>My Habits</h2>
+
+  <input [(ngModel)]="newHabitName" placeholder="New habit name" />
+  <button (click)="addHabit()">Add Habit</button>
+
+  <ul>
+    <li *ngFor="let habit of habits">
+      <strong>{{ habit.name }}</strong>
+      (Completed: {{ habit.completedCount || 0 }},
+       Streak: {{ habit.streak || 0 }})
+
+      <button (click)="completeHabit(habit._id!)">Complete</button>
+      <button (click)="deleteHabit(habit._id!)">Delete</button>
+    </li>
+  </ul>
+</div>
